@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f0f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Game Pad — toddler-friendly Mario, Kart & Tetris">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Game Pad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Launcher -->
+    <div id="launcher">
+      <div id="gb-frame">
+        <div id="gb-brand">GAME PAD</div>
+        <div id="gb-screen">
+          <div class="cart" data-game="mario">
+            <span class="cart-emoji">🧢</span>
+            <span class="cart-name">Mario</span>
+            <span class="cart-desc">jump & collect</span>
+          </div>
+          <div class="cart" data-game="kart">
+            <span class="cart-emoji">🏎️</span>
+            <span class="cart-name">Kart</span>
+            <span class="cart-desc">dodge & race</span>
+          </div>
+          <div class="cart" data-game="tetris">
+            <span class="cart-emoji">🧱</span>
+            <span class="cart-name">Tetris</span>
+            <span class="cart-desc">fit & clear</span>
+          </div>
+        </div>
+        <div id="gb-deco">
+          <span id="gb-dot-a"></span>
+          <span id="gb-dot-b"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mario -->
+    <div id="game-mario" class="game-view hidden">
+      <div class="game-top">
+        <button class="home-btn" data-game="mario">⌂</button>
+        <span class="game-score" id="score-mario">0</span>
+      </div>
+      <canvas id="c-mario"></canvas>
+      <div class="controls mario-ctrl">
+        <button class="ctrl-btn jump-btn" data-cmd="jump">▲</button>
+      </div>
+    </div>
+
+    <!-- Kart -->
+    <div id="game-kart" class="game-view hidden">
+      <div class="game-top">
+        <button class="home-btn" data-game="kart">⌂</button>
+        <span class="game-score" id="score-kart">0</span>
+      </div>
+      <canvas id="c-kart"></canvas>
+      <div class="controls kart-ctrl">
+        <button class="ctrl-btn" data-cmd="left">◀</button>
+        <button class="ctrl-btn" data-cmd="right">▶</button>
+      </div>
+    </div>
+
+    <!-- Tetris -->
+    <div id="game-tetris" class="game-view hidden">
+      <div class="game-top">
+        <button class="home-btn" data-game="tetris">⌂</button>
+        <span class="game-score" id="score-tetris">0</span>
+      </div>
+      <canvas id="c-tetris"></canvas>
+      <div class="controls tetris-ctrl">
+        <button class="ctrl-btn" data-cmd="left">◀</button>
+        <button class="ctrl-btn" data-cmd="rotate">↻</button>
+        <button class="ctrl-btn" data-cmd="right">▶</button>
+        <button class="ctrl-btn" data-cmd="down">▼</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/mario.js"></script>
+  <script src="js/kart.js"></script>
+  <script src="js/tetris.js"></script>
+  <script src="js/launcher.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#0f0f1a"/>
+  <rect x="56" y="100" width="400" height="240" rx="20" fill="#1a1a2e"/>
+  <rect x="76" y="120" width="360" height="200" rx="12" fill="#8bac0f"/>
+  <text x="256" y="235" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="bold" fill="#0f0f1a">GAME</text>
+  <text x="256" y="280" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#0f0f1a">PAD</text>
+  <circle cx="130" cy="420" r="30" fill="#2a2a3e"/>
+  <circle cx="382" cy="420" r="30" fill="#2a2a3e"/>
+  <polygon points="256,370 266,400 246,400" fill="#2a2a3e"/>
+  <polygon points="256,470 266,440 246,440" fill="#2a2a3e"/>
+  <polygon points="206,420 236,410 236,430" fill="#2a2a3e"/>
+  <polygon points="306,420 276,410 276,430" fill="#2a2a3e"/>
+  <circle cx="130" cy="420" r="12" fill="#e63946"/>
+  <circle cx="382" cy="420" r="12" fill="#00b4d8"/>
+</svg>
