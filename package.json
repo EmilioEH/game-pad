@@ -6,6 +6,7 @@
   "scripts": {
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "server": "python3 -m http.server 3000"
+    "server": "python3 -m http.server 3000",
+    "build": "echo 'no build needed'"
   }
 }
