@@ -2,7 +2,6 @@ class MarioGame {
   constructor() {
     this.canvas = null;
     this.ctx = null;
-    this.scoreEl = null;
     this.running = false;
     this.rafId = null;
     this.W = 0;
@@ -22,10 +21,9 @@ class MarioGame {
     this.JUMP_POWER = -9.5;
   }
 
-  init(canvasId, scoreEl) {
+  init(canvasId) {
     this.canvas = document.getElementById(canvasId);
     this.ctx = this.canvas.getContext('2d');
-    this.scoreEl = scoreEl;
     this.resize();
     this.reset();
   }
@@ -61,18 +59,15 @@ class MarioGame {
         s: 0.2 + Math.random() * 0.3
       });
     }
-    this.updateScore();
-  }
-
-  updateScore() {
-    if (this.scoreEl) this.scoreEl.textContent = this.score;
   }
 
   command(cmd) {
-    if (cmd === 'jump' && this.grounded) {
+    if ((cmd === 'a' || cmd === 'jump') && this.grounded) {
       this.player.vy = this.JUMP_POWER;
       this.grounded = false;
     }
+    if (cmd === 'left') this.player.x = Math.max(4, this.player.x - 15);
+    if (cmd === 'right') this.player.x = Math.min(this.W - this.player.w - 4, this.player.x + 15);
   }
 
   update() {
@@ -128,7 +123,6 @@ class MarioGame {
       if (dx * dx + dy * dy < (coin.r + 14) * (coin.r + 14)) {
         coin.collected = true;
         this.score++;
-        this.updateScore();
         this.burst(cx, cy, '#FFD700');
       }
     }

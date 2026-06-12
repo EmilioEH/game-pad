@@ -2,7 +2,6 @@ class TetrisGame {
   constructor() {
     this.canvas = null;
     this.ctx = null;
-    this.scoreEl = null;
     this.running = false;
     this.rafId = null;
     this.W = 0;
@@ -32,10 +31,9 @@ class TetrisGame {
     ];
   }
 
-  init(canvasId, scoreEl) {
+  init(canvasId) {
     this.canvas = document.getElementById(canvasId);
     this.ctx = this.canvas.getContext('2d');
-    this.scoreEl = scoreEl;
     this.resize();
     this.reset();
   }
@@ -74,11 +72,6 @@ class TetrisGame {
     this.dropTimer = 0;
     this.dropInterval = 1200;
     this.spawn();
-    this.updateScore();
-  }
-
-  updateScore() {
-    if (this.scoreEl) this.scoreEl.textContent = this.score;
   }
 
   spawn() {
@@ -97,7 +90,7 @@ class TetrisGame {
     } else if (cmd === 'right') {
       this.falling.col++;
       if (this.collides()) this.falling.col--;
-    } else if (cmd === 'rotate') {
+    } else if (cmd === 'up' || cmd === 'b') {
       this.rotate();
     } else if (cmd === 'down') {
       this.falling.row++;
@@ -105,6 +98,10 @@ class TetrisGame {
         this.falling.row--;
         this.lock();
       }
+    } else if (cmd === 'a') {
+      while (!this.collides()) this.falling.row++;
+      this.falling.row--;
+      this.lock();
     }
   }
 
@@ -173,7 +170,6 @@ class TetrisGame {
     }
     if (cleared > 0) {
       this.score += cleared * 10;
-      this.updateScore();
       this.dropInterval = Math.max(500, this.dropInterval - 30);
     }
   }

@@ -2,7 +2,6 @@ class KartGame {
   constructor() {
     this.canvas = null;
     this.ctx = null;
-    this.scoreEl = null;
     this.running = false;
     this.rafId = null;
     this.W = 0;
@@ -23,10 +22,9 @@ class KartGame {
     this.roadMarkers = [];
   }
 
-  init(canvasId, scoreEl) {
+  init(canvasId) {
     this.canvas = document.getElementById(canvasId);
     this.ctx = this.canvas.getContext('2d');
-    this.scoreEl = scoreEl;
     this.resize();
     this.reset();
   }
@@ -60,16 +58,12 @@ class KartGame {
     for (let i = 0; i < 8; i++) {
       this.roadMarkers.push({ y: i * 70 });
     }
-    this.updateScore();
-  }
-
-  updateScore() {
-    if (this.scoreEl) this.scoreEl.textContent = this.score;
   }
 
   command(cmd) {
-    if (cmd === 'left') this.car.x -= 18;
-    if (cmd === 'right') this.car.x += 18;
+    if (cmd === 'left') this.car.x = Math.max(this.roadLeft + 4, this.car.x - 18);
+    if (cmd === 'right') this.car.x = Math.min(this.roadRight - this.car.w - 4, this.car.x + 18);
+    if (cmd === 'a') this.speed = Math.min(8, this.speed + 2);
   }
 
   update() {
@@ -134,7 +128,6 @@ class KartGame {
     for (const oc of this.otherCars) {
       if (this.overlaps(this.car, oc)) {
         this.score++;
-        this.updateScore();
         this.burst(oc.x + oc.w / 2, oc.y + oc.h / 2, '#FFD700');
         oc.y = this.H + 100;
       }
@@ -146,7 +139,6 @@ class KartGame {
       if (this.overlaps(this.car, { x: star.x - star.r, y: star.y - star.r, w: star.r * 2, h: star.r * 2 })) {
         star.collected = true;
         this.score += 3;
-        this.updateScore();
         this.burst(star.x, star.y, '#FFD700');
         this.burst(star.x, star.y, '#FF69B4');
       }
