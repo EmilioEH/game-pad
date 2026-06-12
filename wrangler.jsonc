@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "game-pad",
+  "compatibility_date": "2026-06-12",
+  "assets": {
+    "directory": ".",
+    "exclude_patterns": ["node_modules/**"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
