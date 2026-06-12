@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 gen-icons.*
+test-results/
+playwright-report/

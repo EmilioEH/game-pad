@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "server": "python3 -m http.server 3000"
+  }
+}
